@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sad-galois-677b1b9839-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-east-2-backstractelb-6270c3-coll-3fb467da687a434cad43c5d3859e6df0/ # e.g. /infallible-naveen-... sad-galois-677b1b9839/
+  scaleTargetRef:
+    name: sad-galois-677b1b9839-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sad-galois-677b1b9839-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
